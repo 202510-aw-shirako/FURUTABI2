@@ -1,0 +1,6 @@
+/* SCSS entry point: split into tokens / base / components / legacy without changing the current visual output. */
+@use "tokens";
+@use "mixins";
+@use "base";
+@use "components";
+@use "legacy";

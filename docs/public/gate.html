@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="furutabi-export-target" content="docs" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ちいきの入り口 | FURUTABI</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="inner">
+        <div class="brand">FURUTABI｜郷旅</div>
+        <nav data-site-nav="public_gate"></nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" aria-label="ちいきの入り口">
+    <section class="section section--hero" aria-label="ヒーロー">
+      <div class="fullbleed">
+        <div class="ph ph--pageHeroGate" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section fv">
+      <div class="sectionTitleRow">
+        <h1 class="h1">ちいきの入り口</h1>
+        <a class="sectionTitleLink" href="about.html#feature-gate">私たちの目指すもの</a>
+      </div>
+      <p class="lead">まずは、登録後に見られる入り口の一例を見られるページです。登録すると、地図からほかの入り口も見て選べます。</p>
+      <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <span class="pill">一例</span>
+        <p class="note" style="margin:0;">ログイン前は固定3件だけ表示しています。新規登録後に、一覧と詳細をまとめて見られます。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="ちいきの入り口の一例">
+      <div class="sectionTitleRow">
+        <h2 class="h2">地図で見る</h2>
+        <span class="note">この提案の近くにも、別のひらき方があります。</span>
+      </div>
+      <p class="lead">ログイン前に見られるのは一例だけです。地図から選び、下のカードの `詳細` から一例の詳細を見られます。</p>
+      <div data-gate-map-root data-proposal-base="/" data-proposal-context="gate" style="margin-top:16px;"></div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="h2">ここから見られること</div>
+        <ul class="aboutFeatureList" data-rule-list="gate_public"></ul>
+      </div>
+    </section>
+
+    <section class="section" data-gate-public-guide>
+      <div class="denseBox">
+        <div>
+          <div class="h2">登録後にできること</div>
+          <p class="note">固定3件ではなく、地域ごとの入り口を地図と一覧で見られます。気になる入り口へ申請するには、新規登録が必要です。</p>
+        </div>
+        <a class="btn primary" href="../auth/register.html">新規登録へ進む</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/scripts/shared-ui.js"></script>
+  <script src="assets/scripts/proposals.js"></script>
+  <script src="assets/scripts/entry-carousel.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var guide = document.querySelector('[data-gate-public-guide]');
+      if (params.get('context') === 'app' && guide) {
+        guide.hidden = true;
+      }
+    }());
+  </script>
+</body>
+</html>

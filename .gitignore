@@ -1,0 +1,30 @@
+.DS_Store
+
+# Node
+node_modules/
+tools/frontend-build/node_modules/
+
+# Logs
+*.log
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs
+furutabi/target/
+build/
+dist/
+out/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Generated uploads and temp files
+uploads/
+furutabi/uploads/
+tmp/
+temp/

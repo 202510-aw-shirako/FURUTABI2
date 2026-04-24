@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ちいきの入り口 詳細 | FURUTABI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="inner">
+        <div class="brand">FURUTABI</div>
+        <nav data-site-nav="app_home"></nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" aria-label="ちいきの入り口 詳細">
+    <section class="section proposalDetailLead">
+      <div class="sectionTitleRow">
+        <h1 class="h1" th:text="${pageData.program.title}">ちいきの入り口</h1>
+        <a class="sectionTitleLink" th:href="${pageData.listPath}">一覧へ戻る</a>
+      </div>
+      <div class="mypageNoticeBox" th:if="${param.applied}">
+        <p>申し込みを受け付けました。返事や調整は chat から続けて確認できます。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="proposalDetailHero">
+        <article class="proposalDetailHeroMediaWrap" data-proposal-gallery>
+          <figure class="proposalDetailHeroMedia">
+            <img data-proposal-main-image
+                 th:src="${pageData.program.heroImagePrimary}"
+                 th:alt="${pageData.program.title}" />
+          </figure>
+          <div class="proposalDetailThumbRow" aria-label="写真の切り替え">
+            <button class="proposalDetailThumb is-active"
+                    type="button"
+                    th:attr="data-proposal-image=${pageData.program.heroImagePrimary},data-proposal-alt=${pageData.program.title}">
+              <img th:src="${pageData.program.heroImagePrimary}" alt="" />
+            </button>
+            <button class="proposalDetailThumb"
+                    type="button"
+                    th:attr="data-proposal-image=${pageData.program.heroImageSecondary},data-proposal-alt=${pageData.program.title + ' の別の場面'}">
+              <img th:src="${pageData.program.heroImageSecondary}" alt="" />
+            </button>
+            <button class="proposalDetailThumb"
+                    type="button"
+                    th:attr="data-proposal-image=${pageData.program.heroImageTertiary},data-proposal-alt=${pageData.program.title + ' の空気が伝わる写真'}">
+              <img th:src="${pageData.program.heroImageTertiary}" alt="" />
+            </button>
+          </div>
+        </article>
+
+        <article class="proposalDetailHeroCopy">
+          <p class="proposalDetailKicker">ちいきの入り口</p>
+          <h2 class="proposalDetailTitle" th:text="${pageData.program.title}">ちいきの入り口</h2>
+          <p class="proposalDetailIntro"
+             th:text="${pageData.program.cardSummary != null ? pageData.program.cardSummary : pageData.summary}">
+            この土地に少しずつ入っていくための時間です。
+          </p>
+
+          <div class="proposalDetailHeroAction">
+            <div class="proposalDetailActionRow">
+              <span class="btn ghost" th:if="${pageData.owner}">申込受付中</span>
+              <a class="btn primary"
+                 th:if="${pageData.canApply}"
+                 th:href="@{/app/gate/{id}/apply(id=${pageData.proposalId})}">申請する</a>
+            </div>
+            <p class="note"
+               th:if="${pageData.applicationStatus != null}"
+               th:text="${'あなたの申込状況: ' + pageData.applicationStatus}">あなたの申込状況</p>
+          </div>
+
+          <div class="denseBox proposalDetailPanel proposalDetailMetaPanel">
+            <h3 class="proposalDetailSectionTitle">備考</h3>
+            <ul class="proposalDetailNoteList">
+              <li th:each="note : ${pageData.program.noteItems}" th:text="${note}">備考</li>
+              <li>詳しい場所は承認後にチャットでお伝えします。</li>
+            </ul>
+            <div class="proposalTags proposalDetailTags">
+              <span class="proposalTag" th:text="${pageData.visibilityLabel}">PUBLIC</span>
+              <span class="proposalTag" th:if="${pageData.locationName != null}" th:text="${pageData.locationName}">場所</span>
+              <span class="proposalTag" th:each="tag : ${pageData.tags}" th:text="${tag}">tag</span>
+            </div>
+            <div class="proposalDetailSupportLinks">
+              <a class="btn ghost" th:if="${pageData.relatedChatPath != null}" th:href="${pageData.relatedChatPath}">chat の続きへ</a>
+              <a class="btn ghost" th:if="${pageData.historyPath != null}" th:href="${pageData.historyPath}">関わりの履歴へ</a>
+              <a class="btn ghost" th:if="${pageData.supportNoteUrl != null}" th:href="${pageData.supportNoteUrl}">補足メモを見る</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section proposalDetailTextSection">
+      <div class="proposalDetailTwoCol">
+        <article class="denseBox proposalDetailPanel proposalDetailPanel--schedule">
+          <h2 class="proposalDetailSectionTitle">時間帯別 スケジュール</h2>
+          <ul class="proposalDetailScheduleList">
+            <li th:each="entry : ${pageData.program.scheduleEntries}">
+              <span th:text="${entry.left}">集合</span>
+              <span th:text="${entry.right}"></span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="denseBox proposalDetailPanel">
+          <h2 class="proposalDetailSectionTitle">どんな時間か</h2>
+          <div class="proposalDetailCopy">
+            <p th:each="paragraph : ${pageData.program.bodyParagraphs}" th:text="${paragraph}">
+              この時間についての本文。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section proposalDetailPersonSection">
+      <article class="denseBox proposalDetailPanel proposalDetailPersonCard">
+        <figure class="proposalDetailPersonMedia">
+          <img th:src="${pageData.host.portraitImage}" th:alt="${pageData.host.portraitAlt}" />
+        </figure>
+        <div class="proposalDetailPersonBody">
+          <p class="proposalDetailPersonRole">この時間をひらく方</p>
+          <div class="proposalDetailPersonHeading">
+            <h2 class="proposalDetailPersonName" th:text="${pageData.host.name}">地域の方</h2>
+            <div class="proposalTags proposalDetailTags">
+              <span class="proposalTag" th:each="tag : ${pageData.host.tags}" th:text="${tag}">tag</span>
+            </div>
+          </div>
+          <p class="proposalDetailPersonSummary"
+             th:each="paragraph : ${pageData.program.personCardParagraphs}"
+             th:text="${paragraph}">
+            人物紹介
+          </p>
+          <div class="proposalDetailActionRow">
+            <button class="btn ghost" type="button" data-host-modal-trigger>詳細はこちら</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section proposalDetailMapSection"
+             th:with="initialItem=${#lists.isEmpty(pageData.relatedItems) ? null : pageData.relatedItems[0]}">
+      <div class="sectionTitleRow">
+        <h2 class="h2">地図で見る</h2>
+        <span class="note">ピンを押すと、下のカードがその入り口に切り替わります。</span>
+      </div>
+      <div class="card" style="margin-top:16px;" th:if="${#lists.isEmpty(pageData.relatedItems)}">
+        <div class="h2">まだ見えている入り口はありません</div>
+        <p class="note">公開条件が整い次第、ここに関連する入り口が並びます。</p>
+      </div>
+      <div class="topMapLayout appTopMapLayout proposalDetailMapLayout proposalSyncLayout"
+           style="margin-top:16px;"
+           th:if="${not #lists.isEmpty(pageData.relatedItems)}"
+           data-proposal-map
+           th:attr="data-proposal-initial-id=${initialItem.proposalId}">
+        <div class="myMapMain">
+          <div class="topMapStage" aria-label="関連する入り口の地図">
+            <div class="myMapViewport">
+              <img class="topMapCanvas topMapCanvasImage" src="/assets/images/凪咲町.svg" alt="関連する入り口の地図" />
+              <div class="myMapPinsLayer" aria-hidden="false">
+                <button class="topMapPin"
+                        type="button"
+                        data-proposal-pin
+                        th:classappend="${item.pinClass} + (item.proposalId == initialItem.proposalId ? ' is-active' : '')"
+                        th:attr="data-proposal-id=${item.proposalId},aria-label=${item.title}"
+                        th:each="item, stat : ${pageData.relatedItems}">
+                  <span th:text="${stat.count}">1</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="entryCarousel" data-entry-carousel style="margin-top:16px;" th:if="${not #lists.isEmpty(pageData.relatedItems)}">
+        <div class="entryCarouselStage">
+          <button class="btn ghost entryCarouselArrow entryCarouselArrow--prev" type="button" data-entry-prev aria-label="前の入り口"></button>
+          <div class="entryCarouselViewport">
+            <div class="entryCarouselTrack" data-entry-track>
+              <article class="card proposalCard proposalCard--gate entryCarouselCard proposalStripCard"
+                       data-entry-card
+                       data-proposal-sync-item
+                       th:classappend="${item.proposalId == initialItem.proposalId} ? ' is-active' : ''"
+                       th:attr="data-proposal-id=${item.proposalId}"
+                       th:each="item, stat : ${pageData.relatedItems}">
+                <figure class="proposalVisual">
+                  <img th:src="${item.cardImagePath}" th:alt="${item.title}" />
+                  <span class="proposalFaceChip" th:if="${item.faceImagePath != null}">
+                    <img th:src="${item.faceImagePath}" th:alt="${item.faceImageAlt}" />
+                  </span>
+                </figure>
+                <div class="proposalCardMeta">
+                  <span class="topMapMarker proposalCardMarker"><span th:text="${stat.count}">1</span></span>
+                  <span class="proposalDuration" th:text="${item.durationMinutes != null ? item.durationMinutes + '分' : '時間は調整中'}">40分</span>
+                  <span class="proposalPersonMini"
+                        th:text="${item.hostNickname != null and #strings.contains(item.hostNickname, 'bridge') ? '架け橋さん' : (item.hostNickname != null and #strings.contains(item.hostNickname, 'local') ? '地域の方' : 'ごひいきさん')}">地域の方</span>
+                </div>
+                <div class="proposalCardBody">
+                  <h3 class="proposalTitle" th:text="${item.title}">ちいきの入り口</h3>
+                  <p class="proposalSummary"
+                     th:text="${item.summary != null ? item.summary : 'この土地に少しずつ入っていくための時間です。'}">
+                    summary
+                  </p>
+                  <div class="proposalTags">
+                    <span class="proposalTag" th:text="${item.visibilityLabel}">PUBLIC</span>
+                    <span class="proposalTag" th:if="${item.locationName != null}" th:text="${item.locationName}">location</span>
+                    <span class="proposalTag" th:each="tag : ${item.tags}" th:text="${tag}">tag</span>
+                  </div>
+                </div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                  <a class="btn ghost proposalMore" th:href="@{/app/gate/{id}(id=${item.proposalId})}">詳細</a>
+                  <span class="btn ghost" th:if="${item.owner}">申請受付中</span>
+                </div>
+              </article>
+            </div>
+          </div>
+          <button class="btn ghost entryCarouselArrow entryCarouselArrow--next" type="button" data-entry-next aria-label="次の入り口"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="proposalPersonModal" data-host-modal hidden>
+    <button class="proposalPersonModalBackdrop" type="button" aria-label="人物詳細を閉じる" data-host-modal-close></button>
+    <div class="proposalPersonModalDialog" role="dialog" aria-modal="true" aria-labelledby="host-modal-title" aria-describedby="host-modal-lead" tabindex="-1">
+      <button class="btn ghost proposalPersonModalClose" type="button" aria-label="閉じる" data-host-modal-close>閉じる</button>
+      <div class="proposalPersonModalBody">
+        <section class="proposalPersonModalHeader">
+          <figure class="proposalPersonModalPhoto">
+            <img th:src="${pageData.host.portraitImage}" th:alt="${pageData.host.portraitAlt}" />
+          </figure>
+          <div class="proposalPersonModalIntro">
+            <p class="proposalPersonModalRole">人物紹介</p>
+            <h2 class="proposalPersonModalName" id="host-modal-title" th:text="${pageData.host.modalTitle}">人物について</h2>
+            <p class="proposalPersonModalLead" id="host-modal-lead" th:text="${pageData.host.modalLead}">人物の導入文</p>
+          </div>
+        </section>
+
+        <section class="proposalPersonModalSection" th:each="section : ${pageData.host.modalSections}">
+          <h3 class="proposalPersonModalHeading" th:text="${section.heading}">見出し</h3>
+          <div class="proposalPersonModalText">
+            <p th:each="paragraph : ${section.paragraphs}" th:text="${paragraph}">本文</p>
+          </div>
+        </section>
+
+        <div class="proposalPersonModalFooter">
+          <button class="btn primary" type="button" data-host-modal-close>閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/scripts/shared-ui.js"></script>
+  <script src="/assets/scripts/entry-carousel.js"></script>
+  <script src="/assets/scripts/proposal-detail-gallery.js"></script>
+  <script src="/assets/scripts/proposal-map-sync.js"></script>
+  <script src="/assets/scripts/proposal-person-modal.js"></script>
+</body>
+</html>
